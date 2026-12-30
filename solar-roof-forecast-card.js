@@ -1,6 +1,6 @@
 /* Solar Roof Forecast Card – solar roof with the hourly forecast for today and tomorrow and the best time for big appliances.
    All Home Assistant languages, follows the user's language.  MIT License – see LICENSE */
-const SRF_VERSION = '1.0.0';
+const SRF_VERSION = '1.1.0';
 // English and German are built in. All other languages of Home Assistant are in solar-roof-forecast-card-lang.js (made from translations/*.json) and are loaded when needed.
 const SRF_ALIAS = { 'es-419': 'es', gsw: 'de', nn: 'nb', no: 'nb' };
 const SRF_CODES = ['af', 'ar', 'bg', 'bn', 'bs', 'ca', 'cs', 'cy', 'da', 'el', 'eo', 'es', 'et', 'eu', 'fa', 'fi', 'fr', 'fy', 'ga', 'gl', 'he', 'hi', 'hr', 'hu', 'hy', 'id', 'is', 'it', 'ja', 'ka', 'ko', 'lb', 'lt', 'lv', 'mk', 'ml', 'ms', 'nb', 'nl', 'pl', 'pt', 'pt-BR', 'ro', 'ru', 'sk', 'sl', 'sq', 'sr', 'sr-Latn', 'sv', 'ta', 'te', 'th', 'tr', 'uk', 'ur', 'vi', 'zh-Hans', 'zh-Hant'];
@@ -242,6 +242,6 @@ ${cells.length ? `<div class="kp">${cells.map(([v, l, f]) => `<div><b>${f(v)}</b
 }
 if (!customElements.get('solar-roof-forecast-card')) customElements.define('solar-roof-forecast-card', SolarRoofForecastCard);
 window.customCards = window.customCards || [];
-if (!window.customCards.some((c) => c.type === 'solar-roof-forecast-card')) window.customCards.push({ type: 'solar-roof-forecast-card', name: 'Solar Roof Forecast Card', description: 'Solar roof with the hourly forecast for today and tomorrow and the best time for big appliances', preview: true, documentationURL: 'https://github.com/matthiasnattke/solar-roof-forecast-card' });
+if (!window.customCards.some((c) => c.type === 'solar-roof-forecast-card')) window.customCards.push({ type: 'solar-roof-forecast-card', name: 'Solar Roof Forecast Card', description: 'Solar roof with the hourly forecast for today and tomorrow and the best time for big appliances', preview: true, documentationURL: 'https://github.com/matthiasnattke/solar-roof-forecast-card', getEntitySuggestion: (h, id) => { const e = h && h.states && h.states[id] && h.entities && h.entities[id]; return e && id.startsWith('sensor.') && /solar|solcast|forecast/.test(String(e.platform || '')) && Object.values(srfKeys).some((re) => re.test(e.translation_key || id.split('.')[1])) ? { config: { type: 'custom:solar-roof-forecast-card' } } : null; } });
 console.info(`%c SOLAR-ROOF-FORECAST-CARD %c ${SRF_VERSION} `, 'color:#fff;background:#b4530a;font-weight:700', 'color:#b4530a;background:#fff');
 { const el = document.querySelector('home-assistant'); if (el && el.hass) SRF_LANG(el.hass); }
