@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="https://raw.githubusercontent.com/matthiasnattke/solar-roof-forecast-card/main/images/icon.png" alt="" width="96" height="96">
+</p>
+
 # Solar Roof Forecast Card
 
 <p align="center">
